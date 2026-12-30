@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Quiz App</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <img src="as.png" alt="PROFILE" width="60px">
+
+        <div id="startScreen" class="card">
+            <p style="color: whitesmoke;">Challenge your cognitive abilities</p>
+            <h2>Start Quiz</h2>
+            <input type="text" id="username" placeholder="Enter Your Name" />
+            <br /><br />
+            <button onclick="startQuiz()">Start</button>
+        </div>
+
+        <div id="quizScreen" class="hidden">
+            <div class="timer">
+                <span>Total Time: <span id="totalTime">0</span>s</span>
+                <span>Question Time: <span id="qTime">0</span>s</span>
+            </div>
+            <div class="card">
+                <h3 id="question"></h3>
+                <button id="showBtn" onclick="showOptions()">Show Options</button>
+                <div id="options" class="hidden"></div>
+            </div>
+          <div class="action-buttons">
+    <button id="skipBtn" onclick="skipQ()">Skip</button>
+    <button id="nextBtn" onclick="nextQ()">Next</button>
+    <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+</div>
+        </div>
+
+        <div id="resultScreen" class="hidden"></div>
+                <div id="resultheading" class="hidden"></div>
+
+    </div>
+    
+    <p style="color: #bbb2ed84; text-align: center;">DEVELOPER : @$</p>
+
+    <script src="script.js"></script>
+</body>
+</html>
