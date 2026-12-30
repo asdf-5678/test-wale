@@ -1,0 +1,334 @@
+@import url("https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&display=swap");
+
+body {
+    font-family: "Hind", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url(https://img.freepik.com/premium-photo/black-flower-card-ai-generated_268835-7008.jpg);
+    color: white;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+.container {
+    color: #e1f40f;
+    max-width: 500px;
+    width: 100%;
+    margin: auto;
+    padding: 15px;
+    padding-bottom: 110px;
+    flex: 1;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+
+#startScreen {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05); /* हल्का ट्रांसपेरेंट लुक */
+    backdrop-filter: blur(10px); /* पीछे का हिस्सा धुंधला दिखेगा */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 40px 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* इनपुट फील्ड को और सुंदर बनाया गया है */
+#username {
+    width: 90%;
+    max-width: 350px;
+    padding: 16px 20px;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 16px;
+    border: 2px solid rgba(153, 170, 207, 0.3);
+    background: rgba(255, 255, 255, 0.03);
+    color: #ffffff;
+    text-align: center;
+    outline: none;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+}
+
+/* फोकस करने पर इनपुट चमकेगा */
+#username:focus {
+    border-color: #2563eb;
+    background: rgba(37, 99, 235, 0.05);
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.2);
+}
+
+/* बटन को प्रीमियम लुक दिया गया है */
+#startScreen button {
+    width: 70% !important;
+    max-width: 280px;
+    margin-top: 25px;
+    padding: 18px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* होवर करने पर बटन थोड़ा ऊपर उठेगा */
+#startScreen button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(37, 99, 235, 0.5);
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+/* क्लिक करने पर हल्का दबेगा */
+#startScreen button:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+/* इनपुट के ऊपर की हेडलाइन के लिए (अगर है तो) */
+#startScreen h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    
+    /* ग्रेडिएंट सेटअप */
+    background: linear-gradient(135deg, #ffffff 30%, #2563eb 100%);
+    
+    /* क्लिपिंग */
+    -webkit-background-clip: text;
+    background-clip: text;
+    
+    /* कलर ट्रांसपेरेंट */
+    color: transparent;
+    
+    /* थोड़ा सा शैडो (Shadow) देने के लिए Filter का उपयोग करें */
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.3));
+}
+#question { font-size: 1.4rem; line-height: 1.6; margin-bottom: 15px; font-weight: 600; color: #ffffff; }
+
+.card {
+    background: #121a2b;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(80, 184, 152, 0.904);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.option, #quizScreen .card button {
+    display: block;
+    width: 100%;
+    margin: 7px 0;
+    padding: 14px;
+    background: #222937;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 1px solid #13ff22a7;
+    color: white;
+    font-size: 1.2rem;
+    text-align: center;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.timer {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    background: #121a2b;
+    padding: 12px 18px;
+    border-radius: 10px;
+    color: #4db8ff;
+    font-weight: bold;
+}
+
+.hidden { display: none; }
+
+/* --- एक्शन बटन्स कंटेनर --- */
+.action-buttons {
+    position: fixed;
+    bottom: 0; left: 0;
+    width: 100%;
+    background: rgba(11, 15, 26, 0.95);
+    padding: 15px 10px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    z-index: 1000;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+/* --- कॉमन बटन स्टाइल --- */
+.action-buttons button {
+    pointer-events: auto;
+    flex: 1;
+    min-width: 80px;
+    max-width: 120px;
+    padding: 14px 5px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* --- SKIP BUTTON (Yellowish/Orange) --- */
+#skipBtn {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+#skipBtn:active { transform: scale(0.95); background: #b45309; }
+
+/* --- NEXT BUTTON (Green) --- */
+#nextBtn {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+#nextBtn:active { transform: scale(0.95); background: #047857; }
+
+/* --- SUBMIT BUTTON (Blue/Purple) --- */
+#submitBtn {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+#submitBtn:active { transform: scale(0.95); background: #1d4ed8; }
+
+/* --- SHOW OPTIONS BUTTON --- */
+#showBtn {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    width: 80%;
+    max-width: 300px;
+    margin: 10px auto;
+    border-radius: 50px;
+}
+.scoreCard {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 10px auto;
+    
+    /* बैकग्राउंड सेटिंग्स */
+    background-image: url("2.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-color: transparent;
+    
+    /* फिक्स्ड अनुपात (Ratio) */
+    aspect-ratio: 1 / 1.414; 
+    
+    /* अलाइनमेंट सेटिंग्स */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    /* अन्य सेटिंग्स */
+    border: none;
+    border-radius: 15px;
+    padding: 15px;
+    box-sizing: border-box; /* यह पैडिंग को अंदर रखेगा, बाहर नहीं धकेलेगा */
+    user-select: none; /* टेक्स्ट सिलेक्शन बंद करें ताकि कर्सर आइकन न आए */
+    pointer-events: none; /* कैप्चर के समय माउस के प्रभाव को रोकें */
+}
+
+
+
+.result-box {
+    width: 60%; /* 20% Left + 20% Right खाली रहेगा */
+    text-align: center;
+    padding: 10px;
+    background: transparent; /* सर्टिफिकेट की इमेज दिखने के लिए */
+}
+
+/* "CERTIFICATE" हेडिंग के लिए स्टाइल */
+.main-title {
+    font-size: clamp(2rem, 8vw, 4rem); /* बहुत बड़ा फॉन्ट */
+    font-weight: 900;
+    color: #1d4eff;
+    text-transform: uppercase;
+    letter-spacing: 5px; /* अक्षरों के बीच गैप */
+    margin-bottom: 5px;
+    line-height: 1;
+    /* टेक्स्ट ग्रेडिएंट */
+    background: linear-gradient(135deg, #1d4eff 0%, #001a4d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.taking-screenshot {
+   -webkit-print-color-adjust: exact;
+    box-shadow: none !important;
+    text-shadow: none !important;
+
+}
+.taking-screenshot .main-title {
+    background: none !important;
+    -webkit-text-fill-color: #1d4eff !important;
+}
+
+/* यूजर का नाम (Cursive & Large) */
+/* सर्टिफिकेट के अंदर का मुख्य बॉक्स */
+
+.resultName {
+    font-family: 'Great Vibes', cursive;
+    /* डाउनलोड में ग्रेडिएंट कभी-कभी दिक्कत देता है, 
+       इसलिए एक सॉलिड कलर बैकअप भी रखें */
+    color: #1d4eff; 
+    font-size: clamp(1.8rem, 8vw, 3.5rem);
+    margin: 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    /* हटा दें अगर डाउनलोड में नाम गायब हो रहा हो */
+    /* color: transparent; */ 
+}.resultDetails p { margin: 2px 0; color: #005c9a; font-weight: 600; }
+
+    .solutionSection {
+      background: #ffffff;
+      padding: 22px;
+      border-radius: 15px;
+      margin-top: 15px;
+      color: #111827;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .solutionSection h3 {
+      margin-top: 0;
+      color: #1f2937;
+      padding-bottom: 10px;
+    }
+
+
+@keyframes blinkRed {
+    0% { background-color: #ff0000; box-shadow: 0 0 10px red; }
+    50% { background-color: #1e2a44; box-shadow: none; }
+    100% { background-color: #ff0000; box-shadow: 0 0 20px red; }
+}
+
+.blink-red { animation: blinkRed 0.3s linear 3 !important; border: 2px solid red !important; }
+
+#pdfContent {
+    background-color: white !important;
+    color: black !important; /* PDF में टेक्स्ट काला होना चाहिए */
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.solutionSection {
+    page-break-before: always; /* रिव्यू को नए पेज से शुरू करने की कोशिश करेगा */
+}
